@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 HAPPY BIRTHDAY FISAYO!!!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff4da6;
+    --yellow: #ffe94d;
+    --cyan: #4df9ff;
+    --green: #4dff91;
+    --orange: #ff8c4d;
+    --purple: #c44dff;
+    --bg: #1a0533;
+    --card: #25084a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Starfield */
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: 0.1; } to { opacity: 0.9; } }
+
+  canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .page {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    animation: popIn 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+  @keyframes popIn {
+    from { opacity:0; transform: scale(0.5) rotate(-5deg); }
+    to   { opacity:1; transform: scale(1) rotate(0deg); }
+  }
+
+  .cake-emoji {
+    font-size: 90px;
+    display: block;
+    animation: bounce 1.5s ease-in-out infinite;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 20px rgba(255,77,166,0.6));
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-18px) rotate(3deg); }
+  }
+
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    background: linear-gradient(135deg, var(--yellow), var(--pink), var(--cyan), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    animation: rainbow 3s linear infinite;
+    background-size: 300% 300%;
+    filter: drop-shadow(0 4px 20px rgba(255,77,166,0.5));
+  }
+  @keyframes rainbow {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .hero .subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-weight: 900;
+    color: var(--yellow);
+    margin-top: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  .hero .tagline {
+    margin-top: 16px;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+  }
+
+  /* ===== ERROR POPUP ===== */
+  .error-popup {
+    background: #c0392b;
+    border: 3px solid #e74c3c;
+    border-radius: 8px;
+    padding: 0;
+    margin: 0 auto 40px;
+    max-width: 500px;
+    font-family: 'Nunito', monospace;
+    font-size: 13px;
+    animation: shake 0.4s ease 1s both, slideDown 0.5s ease 0.5s both;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    overflow: hidden;
+  }
+  @keyframes slideDown {
+    from { opacity:0; transform: translateY(-20px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%     { transform: translateX(-8px); }
+    40%     { transform: translateX(8px); }
+    60%     { transform: translateX(-6px); }
+    80%     { transform: translateX(6px); }
+  }
+  .error-titlebar {
+    background: #962d22;
+    padding: 8px 14px;
+    font-weight: 800;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .error-body {
+    padding: 14px 16px;
+    color: #fff;
+    line-height: 1.7;
+  }
+  .error-body strong { color: var(--yellow); }
+
+  /* ===== JOKE CARDS ===== */
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: white;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .section-title span { color: var(--yellow); }
+
+  .joke-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .joke-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 28px 24px;
+    border: 2px solid transparent;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .joke-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 2px;
+    background: var(--grad);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .joke-card:hover { transform: translateY(-6px) rotate(1deg); }
+  .joke-card:hover::before { opacity: 1; }
+  .joke-card:hover .punchline { max-height: 200px; opacity: 1; }
+
+  .joke-card .icon { font-size: 36px; margin-bottom: 12px; display: block; }
+  .joke-card .setup {
+    font-weight: 800;
+    font-size: 1rem;
+    color: white;
+    line-height: 1.5;
+  }
+  .punchline {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s;
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--yellow);
+    line-height: 1.5;
+  }
+  .hover-hint {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 10px;
+    font-weight: 600;
+  }
+  .joke-card[data-color="pink"]  { --grad: linear-gradient(135deg, var(--pink), var(--orange)); }
+  .joke-card[data-color="cyan"]  { --grad: linear-gradient(135deg, var(--cyan), var(--purple)); }
+  .joke-card[data-color="green"] { --grad: linear-gradient(135deg, var(--green), var(--cyan)); }
+  .joke-card[data-color="yellow"]{ --grad: linear-gradient(135deg, var(--yellow), var(--orange)); }
+
+  /* ===== LOADING BAR ===== */
+  .loading-section {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 40px;
+    border: 2px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+  .loading-section h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 8px;
+  }
+  .loading-section .sub { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 28px; }
+
+  .load-item { margin-bottom: 18px; text-align: left; }
+  .load-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .load-track {
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+  }
+  .load-bar {
+    height: 100%;
+    border-radius: 999px;
+    animation: fillBar 2s cubic-bezier(0.4,0,0.2,1) forwards;
+    animation-delay: var(--delay);
+    width: 0;
+  }
+  @keyframes fillBar { to { width: var(--target); } }
+
+  /* ===== MEME PANEL ===== */
+  .meme-panel {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 32px 28px;
+    margin-bottom: 40px;
+    border: 2px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+  .meme-panel h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: var(--cyan);
+    margin-bottom: 20px;
+  }
+  .meme-box {
+    background: #111;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    font-weight: 900;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.05);
+  }
+  .meme-box .top { color: var(--yellow); font-size: 1.2rem; }
+  .meme-box .bot { color: var(--pink); font-size: 1.2rem; }
+  .meme-box .mid { color: rgba(255,255,255,0.4); font-size: 0.8rem; font-weight: 600; }
+
+  /* ===== WISHES ===== */
+  .wishes {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 36px 28px;
+    margin-bottom: 40px;
+    border: 2px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+  .wishes h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 24px;
+  }
+  .wish-list {
+    list-style: none;
+    text-align: left;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .wish-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 1rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.85);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.5;
+    animation: slideRight 0.5s ease both;
+    animation-delay: var(--d);
+  }
+  @keyframes slideRight {
+    from { opacity:0; transform: translateX(-20px); }
+    to   { opacity:1; transform: translateX(0); }
+  }
+  .wish-list li .wi { font-size: 1.3rem; flex-shrink: 0; }
+  .wish-list li:last-child { border-bottom: none; }
+
+  /* ===== BIG BUTTON ===== */
+  .party-btn {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 48px;
+    padding: 18px 48px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(196,77,255,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.05em;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 30px rgba(196,77,255,0.5); }
+    50%      { box-shadow: 0 0 50px rgba(196,77,255,0.9); }
+  }
+  .party-btn:hover { transform: scale(1.06) rotate(-2deg); }
+  .party-btn:active { transform: scale(0.96); }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .footer span { color: var(--pink); }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<canvas id="confetti"></canvas>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="cake-emoji">🎂</span>
+    <h1>FISAYO!</h1>
+    <div class="subtitle">🎉 IT'S YOUR BIRTHDAY, LEGEND! 🎉</div>
+    <div class="tagline">Warning: This page may cause extreme happiness and cake cravings.</div>
+  </div>
+
+  <!-- FAKE ERROR POPUP -->
+  <div class="error-popup">
+    <div class="error-titlebar">⛔ CriticalError.exe — Application Failure</div>
+    <div class="error-body">
+      <strong>Unhandled Exception:</strong> AgeIncrement() was called successfully.<br>
+      <strong>Stack Trace:</strong> Fisayo.birthday++ → candles.count() → cake.overflow()<br>
+      <strong>Suggested Fix:</strong> Eat cake. Ignore all other errors. <strong>You're officially a year more awesome.</strong> 🎂
+    </div>
+  </div>
+
+  <!-- DEV JOKES -->
+  <div class="section-title">🤣 Dev Jokes <span>Just For You</span></div>
+  <div class="joke-grid">
+
+    <div class="joke-card" data-color="pink">
+      <span class="icon">👶</span>
+      <div class="setup">Why did Fisayo celebrate his birthday early?</div>
+      <div class="punchline">Because he pushed to production before testing. 🚀💥</div>
+      <div class="hover-hint">hover to reveal 👆</div>
+    </div>
+
+    <div class="joke-card" data-color="cyan">
+      <span class="icon">🎂</span>
+      <div class="setup">Fisayo's age is like his code—</div>
+      <div class="punchline">We don't know the exact number, but it's definitely not legacy. ✨</div>
+      <div class="hover-hint">hover to reveal 👆</div>
+    </div>
+
+    <div class="joke-card" data-color="green">
+      <span class="icon">☕</span>
+      <div class="setup">How does Fisayo take his birthday?</div>
+      <div class="punchline">Like his coffee — dark mode, no exceptions, shipped at 2am. 🌙</div>
+      <div class="hover-hint">hover to reveal 👆</div>
+    </div>
+
+    <div class="joke-card" data-color="yellow">
+      <span class="icon">🐛</span>
+      <div class="setup">Fisayo's birthday cake had one candle missing.</div>
+      <div class="punchline">It's not a bug. It's a feature. Candle count optimized for performance. 🔥</div>
+      <div class="hover-hint">hover to reveal 👆</div>
+    </div>
+
+  </div>
+
+  <!-- LOADING BARS (funny) -->
+  <div class="loading-section">
+    <h3>📊 Fisayo's Annual System Stats</h3>
+    <div class="sub">Loading birthday diagnostics... please don't refresh</div>
+
+    <div class="load-item">
+      <div class="load-label"><span>🧠 Big Brain Energy</span><span>99%</span></div>
+      <div class="load-track"><div class="load-bar" style="background:linear-gradient(90deg,var(--cyan),var(--purple));--target:99%;--delay:0.2s"></div></div>
+    </div>
+    <div class="load-item">
+      <div class="load-label"><span>☕ Coffee Dependency</span><span>100%</span></div>
+      <div class="load-track"><div class="load-bar" style="background:linear-gradient(90deg,var(--orange),var(--pink));--target:100%;--delay:0.4s"></div></div>
+    </div>
+    <div class="load-item">
+      <div class="load-label"><span>🐛 Bugs Fixed (vs Created)</span><span>51%</span></div>
+      <div class="load-track"><div class="load-bar" style="background:linear-gradient(90deg,var(--green),var(--cyan));--target:51%;--delay:0.6s"></div></div>
+    </div>
+    <div class="load-item">
+      <div class="load-label"><span>🎯 Stack Overflow Visits Today</span><span>∞%</span></div>
+      <div class="load-track"><div class="load-bar" style="background:linear-gradient(90deg,var(--yellow),var(--orange));--target:100%;--delay:0.8s;animation:fillBar 0.5s ease infinite alternate;"></div></div>
+    </div>
+    <div class="load-item">
+      <div class="load-label"><span>🥳 Birthday Vibes</span><span>OVER 9000</span></div>
+      <div class="load-track"><div class="load-bar" style="background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan));--target:100%;--delay:1s"></div></div>
+    </div>
+  </div>
+
+  <!-- MEME -->
+  <div class="meme-panel">
+    <h3>🖼️ A Message From The Compiler</h3>
+    <div class="meme-box">
+      <div class="top">When Fisayo writes code at 3AM on his birthday</div>
+      <div class="mid">— — — —</div>
+      <div class="bot">"It's not a party until something is deployed" 🚀</div>
+    </div>
+    <div class="meme-box">
+      <div class="top">Everyone: "Take a day off, it's your birthday!"</div>
+      <div class="mid">— — — —</div>
+      <div class="bot">Fisayo, opening VS Code: "One more commit..." 💀</div>
+    </div>
+  </div>
+
+  <!-- WISHES -->
+  <div class="wishes">
+    <h3>🌟 Birthday Wishes (For Real This Time)</h3>
+    <ul class="wish-list">
+      <li style="--d:0.1s"><span class="wi">🚀</span> May your deployments always be smooth and your rollbacks never needed.</li>
+      <li style="--d:0.2s"><span class="wi">☕</span> May your coffee always be hot and your deadlines always be fake.</li>
+      <li style="--d:0.3s"><span class="wi">🐛</span> May your bugs be obvious, your PRs get approved first try, and your prod never go down.</li>
+      <li style="--d:0.4s"><span class="wi">💰</span> May your salary increase faster than your node_modules folder.</li>
+      <li style="--d:0.5s"><span class="wi">😴</span> May you actually sleep 8 hours at least once this year.</li>
+      <li style="--d:0.6s"><span class="wi">🎂</span> But most of all — may today be as legendary as you are. Happy Birthday, Fisayo!! 🥳</li>
+    </ul>
+  </div>
+
+  <!-- BIG PARTY BUTTON -->
+  <button class="party-btn" onclick="launchParty()">🎉 SMASH FOR MORE CONFETTI 🎉</button>
+
+  <div class="footer">
+    Made with <span>♥</span> and zero unit tests &nbsp;|&nbsp; Happy Birthday Fisayo! 🎂
+  </div>
+
+</div>
+
+<script>
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      --d:${(Math.random()*3+1).toFixed(1)}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // Confetti
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let W = canvas.width = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
+
+  const colors = ['#ff4da6','#ffe94d','#4df9ff','#4dff91','#ff8c4d','#c44dff','#ffffff'];
+  let particles = [];
+
+  class Particle {
+    constructor(burst) {
+      this.x = burst ? Math.random() * W : Math.random() * W;
+      this.y = burst ? Math.random() * H * 0.5 : -20;
+      this.vx = (Math.random() - 0.5) * (burst ? 10 : 2);
+      this.vy = burst ? (Math.random() - 0.5) * 10 : Math.random() * 2 + 1;
+      this.size = Math.random() * 8 + 4;
+      this.color = colors[Math.floor(Math.random() * colors.length)];
+      this.rot = Math.random() * 360;
+      this.rotV = (Math.random() - 0.5) * 8;
+      this.alpha = 1;
+      this.shape = Math.random() > 0.4 ? 'rect' : 'circle';
+      this.gravity = 0.12;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.vy += this.gravity;
+      this.rot += this.rotV;
+      if (this.y > H + 20) this.alpha = 0;
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.alpha;
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.rot * Math.PI / 180);
+      ctx.fillStyle = this.color;
+      if (this.shape === 'rect') {
+        ctx.fillRect(-this.size/2, -this.size/4, this.size, this.size/2);
+      } else {
+        ctx.beginPath(); ctx.arc(0,0,this.size/2,0,Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  // Initial rain
+  for (let i = 0; i < 60; i++) particles.push(new Particle(false));
+
+  function launchParty() {
+    for (let i = 0; i < 120; i++) particles.push(new Particle(true));
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    particles = particles.filter(p => p.alpha > 0);
+    // Keep refilling gentle rain
+    while (particles.length < 60) particles.push(new Particle(false));
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // Auto party on load
+  setTimeout(launchParty, 600);
+</script>
+</body>
+</html>
